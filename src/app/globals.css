@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-size-base: 16px;
+}
+
+html[data-font-scale="sm"] {
+  font-size: 14px;
+}
+
+html[data-font-scale="md"] {
+  font-size: 16px;
+}
+
+html[data-font-scale="lg"] {
+  font-size: 18px;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #0f294a;
+  font-family: var(--font-plus-jakarta), var(--font-devanagari), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-serif {
+  font-family: var(--font-merriweather), var(--font-devanagari), Georgia, serif;
+}
+
+:where(html[lang="hi"]) body {
+  line-height: 1.48;
+}
+
+:where(html[lang="hi"]) h1,
+:where(html[lang="hi"]) h2,
+:where(html[lang="hi"]) h3 {
+  line-height: 1.2;
+}
+
+/* WCAG AA Focus Ring */
+*:focus-visible {
+  outline: 2px solid #c59b27;
+  outline-offset: 2px;
+}
+
+/* Smooth Ticker Marquee */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 38s linear infinite;
+}
+
+.ticker-paused:hover .animate-ticker,
+.animate-ticker.paused {
+  animation-play-state: paused;
+}
+
+/* Subtle institutional glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 41, 74, 0.09);
+}
